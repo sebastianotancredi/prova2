@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bilanciatore Universale - Atomic Library</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Background particles effect -->
+    <div class="particles-bg"></div>
+    
+    <div class="container-fluid">
+        <!-- Header Section -->
+        <div class="row">
+            <div class="col-12">
+                <div class="header-section">
+                    <div class="container">
+                        <h1 class="main-title">
+                            <i class="fas fa-balance-scale"></i>
+                            Bilanciatore Universale
+                        </h1>
+                        <p class="subtitle">Algoritmo matriciale avanzato per qualsiasi reazione chimica</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container mt-4">
+            <div class="row justify-content-center">
+                <!-- Main Balancer Card -->
+                <div class="col-lg-8 col-xl-7">
+                    <div class="card balancer-card">
+                        <div class="card-body">
+                            <!-- Input Section -->
+                            <div class="input-section mb-4">
+                                <h4 class="section-title">
+                                    <i class="fas fa-edit text-primary"></i>
+                                    Inserisci la tua reazione
+                                </h4>
+                                
+                                <div class="input-group-custom">
+                                    <textarea 
+                                        class="form-control reaction-input" 
+                                        id="reactionInput" 
+                                        rows="3" 
+                                        placeholder="Qualsiasi reazione: H2 + O2 = H2O&#10;Redox complesse: KMnO4 + H2SO4 + FeSO4 = K2SO4 + MnSO4 + Fe2(SO4)3 + H2O&#10;Organiche: C8H18 + O2 = CO2 + H2O"></textarea>
+                                    <div class="input-help">
+                                        <i class="fas fa-info-circle"></i>
+                                        Usa <strong>→</strong>, <strong>=</strong> o <strong>-></strong> per separare reagenti e prodotti
+                                    </div>
+                                </div>
+
+                                <!-- Action Buttons -->
+                                <div class="action-buttons">
+                                    <button class="btn btn-primary btn-balance" id="balanceBtn">
+                                        <i class="fas fa-calculator"></i>
+                                        <span>Bilancia Reazione</span>
+                                        <div class="btn-shine"></div>
+                                    </button>
+                                    <button class="btn btn-outline-secondary" id="clearBtn">
+                                        <i class="fas fa-eraser"></i>
+                                        Pulisci
+                                    </button>
+                                </div>
+
+                                <!-- Quick Examples -->
+                                <div class="examples-section">
+                                    <h6 class="examples-title">Esempi complessi:</h6>
+                                    <div class="example-pills">
+                                        <span class="example-pill" data-reaction="Ca3(PO4)2 + SiO2 + C = CaSiO3 + CO + P4">Fosforo industriale</span>
+                                        <span class="example-pill" data-reaction="KMnO4 + H2SO4 + FeSO4 = K2SO4 + MnSO4 + Fe2(SO4)3 + H2O">Redox complessa</span>
+                                        <span class="example-pill" data-reaction="C8H18 + O2 = CO2 + H2O">Combustione ottano</span>
+                                        <span class="example-pill" data-reaction="NH3 + O2 = NO + H2O">Processo Ostwald</span>
+                                        <span class="example-pill" data-reaction="Al2(SO4)3 + Ca(OH)2 = Al(OH)3 + CaSO4">Trattamento acque</span>
+                                        <span class="example-pill" data-reaction="C6H12O6 + O2 = CO2 + H2O">Respirazione cellulare</span>
+                                        <span class="example-pill" data-reaction="Fe2O3 + CO = Fe + CO2">Riduzione ferro</span>
+                                        <span class="example-pill" data-reaction="CaCO3 = CaO + CO2">Decomposizione carbonato</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Result Section -->
+                            <div class="result-section" id="resultSection" style="display: none;">
+                                <h4 class="section-title">
+                                    <i class="fas fa-check-circle text-success"></i>
+                                    Risultato
+                                </h4>
+                                <div id="resultContent"></div>
+                            </div>
+
+                            <!-- Loading Animation -->
+                            <div class="loading-section" id="loadingSection" style="display: none;">
+                                <div class="loading-spinner">
+                                    <div class="spinner"></div>
+                                    <p>Calcolo matriciale in corso...</p>
+                                </div>
+                            </div>
+
+                            <!-- Error Section -->
+                            <div class="error-section" id="errorSection" style="display: none;">
+                                <div class="error-content">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    <div id="errorMessage"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Algorithm Info -->
+            <div class="row mt-4">
+                <div class="col-md-6 mb-3">
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-matrix"></i>
+                        </div>
+                        <h5>Algoritmo Matriciale</h5>
+                        <p>Sistema di equazioni lineari con metodo di Gauss-Jordan per bilanciamento universale</p>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-infinity"></i>
+                        </div>
+                        <h5>Supporto Universale</h5>
+                        <p>Gestisce reazioni organiche, inorganiche, redox, combustioni, sintesi industriali</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
